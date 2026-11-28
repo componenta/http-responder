@@ -259,3 +259,11 @@ it('uses the exact trusted origin and validates its configuration', function ():
         ->and(fn() => $responder->back(null, '/safe', 'https://shop.example/path'))->toThrow(\InvalidArgumentException::class)
         ->and(fn() => $responder->redirect("\r\n/next"))->toThrow(\InvalidArgumentException::class);
 });
+
+it('uses the shared origin parser for IPv6 and rejects opaque trusted origins', function (): void {
+    $responder = helperResponder();
+
+    expect($responder->back('https://[2001:db8::1]/account', '/safe', 'https://[2001:0db8:0:0:0:0:0:1]:443')->getHeaderLine('Location'))
+        ->toBe('https://[2001:db8::1]/account');
+    expect(fn () => $responder->back('/account', '/safe', 'null'))->toThrow(\InvalidArgumentException::class);
+});

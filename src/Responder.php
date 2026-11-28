@@ -322,8 +322,8 @@ final readonly class Responder
     {
         $origin = null;
         if ($trustedOrigin !== null) {
-            $origin = self::canonicalOrigin($trustedOrigin);
-            if ($origin === null) {
+            $origin = Origin::fromSerialized($trustedOrigin);
+            if ($origin === null || $origin->opaque) {
                 throw new InvalidArgumentException('Trusted redirect origin must be an explicit HTTP(S) origin.');
             }
         }
@@ -333,42 +333,15 @@ final readonly class Responder
             if (str_starts_with($referer, '/') && !str_starts_with($referer, '//')) {
                 return $this->redirect($referer, 302);
             }
-            if ($origin !== null && preg_match('~\A(https?://[^/?#]+)(?:[/?#].*)?\z~iD', $referer, $parts) === 1
-                && self::canonicalOrigin($parts[1]) === $origin) {
-                return $this->redirect($referer, 302);
+            if ($origin !== null) {
+                $source = Origin::fromUri($referer);
+                if ($source !== null && $origin->equals($source)) {
+                    return $this->redirect($referer, 302);
+                }
             }
         }
 
         return $this->redirect($fallback, 302);
-    }
-
-    private static function canonicalOrigin(string $origin): ?string
-    {
-        if (preg_match('~\A(https?)://(\[[0-9A-Fa-f:.]+\]|[A-Za-z0-9.-]+)(?::([0-9]{1,5}))?\z~iD', $origin, $parts) !== 1) {
-            return null;
-        }
-        $scheme = strtolower($parts[1]);
-        $host = strtolower($parts[2]);
-        if (str_starts_with($host, '[')) {
-            $address = substr($host, 1, -1);
-            if (filter_var($address, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6) === false) {
-                return null;
-            }
-            $binary = inet_pton($address);
-            $canonical = $binary === false ? false : inet_ntop($binary);
-            if ($canonical === false) {
-                return null;
-            }
-            $host = '[' . $canonical . ']';
-        } elseif (filter_var($host, FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME) === false
-            && filter_var($host, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) === false) {
-            return null;
-        }
-        $port = isset($parts[3]) ? (int) $parts[3] : ($scheme === 'https' ? 443 : 80);
-        if ($port < 1 || $port > 65535) {
-            return null;
-        }
-        return $scheme . '://' . $host . ':' . $port;
     }
 
     /**
@@ -661,7 +634,7 @@ final readonly class Responder
         }
         $methods = [];
         foreach ($allowedMethods as $method) {
-            if (!is_string($method) || preg_match("@^[!#$%&'*+.^_\x60|~0-9A-Za-z-]+$@D", $method) !== 1) {
+            if (!is_string($method) || !HttpMethod::isValid($method)) {
                 throw new InvalidArgumentException('Allowed methods must be valid case-sensitive HTTP method tokens.');
             }
             $methods[] = $method;

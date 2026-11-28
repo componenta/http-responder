@@ -4,6 +4,7 @@
     "type": "library",
     "license": "MIT",
     "require": {
+        "componenta/http": "^2.0",
         "php": "^8.4",
         "componenta/arrayable": "^1.0",
         "componenta/config": "^4.0",
