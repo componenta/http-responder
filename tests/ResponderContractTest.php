@@ -52,7 +52,13 @@ it('uses an ASCII filename fallback and a UTF-8 extended value', function (): vo
 
 it('rejects invalid filename values', function (string $filename): void {
     expect(fn() => auditedResponder()->download('payload', $filename))->toThrow(\InvalidArgumentException::class);
-})->with(["file\r\nname", "file\x7f", "bad\xff", '.', '..']);
+})->with([
+    'CRLF' => ["file\r\nname"],
+    'DEL' => ["file\x7f"],
+    'invalid UTF-8' => ["bad\xff"],
+    'dot' => ['.'],
+    'dot dot' => ['..'],
+]);
 
 it('rejects non-file paths before opening a stream', function (string $path): void {
     expect(fn() => auditedResponder()->downloadFile($path))->toThrow(\InvalidArgumentException::class);
