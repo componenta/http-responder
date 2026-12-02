@@ -109,7 +109,7 @@ The responder throws `InvalidArgumentException` when it receives unsupported con
 
 ## Dependencies
 
-The runtime supports `componenta/mimetype-detector ^2.0 || ^3.0`. Quality checks exercise both series, temporarily pinning the unpublished 3.0.0 candidate and its reader dependencies in CI. Remove the temporary selection script once the stable releases are available. No detector-specific benchmarks are run here.
+The runtime supports `componenta/mimetype-detector ^2.0 || ^3.0`. Quality checks exercise both stable series. For Detector 3, Composer reads the official GitHub repositories to resolve the detector, MIME catalogue and reader tags.
 
 `methodNotAllowed()` preserves the exact case of valid HTTP method tokens and rejects invalid entries. `withEtag()` requires a non-empty RFC 9110 entity-tag value without surrounding quotes. JSONP is legacy script execution, not a safe way to expose private or authenticated data; only use an application-authorized callback and public data. Treat detected MIME types and filenames as metadata, not proof that active content is safe to display inline.
 
