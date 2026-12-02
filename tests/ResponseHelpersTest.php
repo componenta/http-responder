@@ -7,7 +7,6 @@ namespace Componenta\Http\Tests;
 use Componenta\Arrayable\Arrayable;
 use Componenta\Config\ConfigKey;
 use Componenta\Detector\MimeMapInterface;
-use Componenta\Detector\MimeType;
 use Componenta\Detector\MimeTypeDetectorInterface;
 use Componenta\Http\Responder;
 use Componenta\Http\ResponderConfigProvider;
@@ -206,7 +205,7 @@ it('closes an owned file stream when MIME resolution throws', function (): void 
 it('constructs the service from the public configuration factory and dependency contracts', function (): void {
     $factory = new Psr17Factory();
     $detector = $this->createStub(MimeTypeDetectorInterface::class);
-    $detector->method('detectMimeType')->willReturn(new MimeType('application/example'));
+    $detector->method('detectMimeType')->willReturn(mimeValueForDetector('application/example'));
     $map = $this->createStub(MimeMapInterface::class);
     $container = $this->createStub(ContainerInterface::class);
     $container->method('get')->willReturnMap([

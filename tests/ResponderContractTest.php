@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Componenta\Http\Tests;
 
-use Componenta\Detector\MimeType;
 use Componenta\Detector\MimeTypeDetectorInterface;
 use Componenta\Http\Responder;
 use Nyholm\Psr7\Factory\Psr17Factory;
@@ -15,14 +14,10 @@ function auditedResponder(): Responder
     return new Responder($factory, $factory);
 }
 
-it('accepts the narrow MIME 2 contract and extracts the value object', function (): void {
+it('accepts the narrow detector contract and extracts its MIME value', function (): void {
     $factory = new Psr17Factory();
-    $detector = new class implements MimeTypeDetectorInterface {
-        public function detectMimeType(string|\Psr\Http\Message\StreamInterface $content): ?MimeType
-        {
-            return new MimeType('application/example');
-        }
-    };
+    $detector = $this->createStub(MimeTypeDetectorInterface::class);
+    $detector->method('detectMimeType')->willReturn(mimeValueForDetector('application/example'));
     $responder = new Responder($factory, $factory, $detector);
     expect($responder->respond(content: 'raw')->getHeaderLine('Content-Type'))->toBe('application/example')
         ->and($responder->respond(content: 'raw', contentType: 'text/plain')->getHeaderLine('Content-Type'))->toBe('text/plain');
