@@ -2,7 +2,7 @@ name: Response interoperability (CGI)
 
 on:
   push:
-    branches: [main, fix/http-response-audit, compat/mimetype-detector-v3]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 

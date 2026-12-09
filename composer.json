@@ -54,8 +54,7 @@
             ]
         },
         "branch-alias": {
-            "dev-main": "2.1.x-dev",
-            "dev-compat/mimetype-detector-v3": "2.1.x-dev"
+            "dev-main": "2.1.x-dev"
         }
     }
 }
