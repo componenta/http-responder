@@ -38,8 +38,13 @@ jobs:
           test -x "$binary"
           "$binary" -v | grep -F "PHP ${{ matrix.php }}."
           echo "PHP_CGI_BINARY=$binary" >> "$GITHUB_ENV"
+      - name: Prepare the package under test
+        shell: bash
+        run: |
+          mkdir .ci-under-test
+          git archive HEAD | tar -x -C .ci-under-test
       - run: composer validate --working-dir=integration/sapi --strict
-      - name: Select Detector 3 candidate
+      - name: Select the released Detector 3 series
         run: bash tools/ci-detector.sh integration/sapi 3
       - run: composer update --working-dir=integration/sapi --no-interaction --prefer-dist --no-progress
       - run: composer audit --working-dir=integration/sapi
