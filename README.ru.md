@@ -23,7 +23,7 @@ composer require componenta/http-responder
 
 ## Конфигурация
 
-Фабрика ответов принимает `Componenta\Config\ContainerValue`. При неверном типе сервиса PSR-17 или MIME контейнер выдаёт `InvalidContainerValueException` с ID этого сервиса.
+Фабрика ответов принимает `Componenta\Config\ContainerValue`. Для зависимостей PSR-17 и MIME она вызывает `service()`. При неверном типе контейнер выдаёт `InvalidContainerValueException` с ID этого сервиса.
 
 `ResponderConfigProvider` регистрирует `Responder` из следующих зависимостей:
 

@@ -23,7 +23,7 @@ Register one PSR-17 implementation package, for example `componenta/http-psr-nyh
 
 ## Configuration
 
-The responder factory takes `Componenta\Config\ContainerValue`. Invalid PSR-17 or MIME services raise `InvalidContainerValueException` with the offending service ID.
+The responder factory takes `Componenta\Config\ContainerValue`. It resolves PSR-17 and MIME dependencies through `service()`. A mismatch raises `InvalidContainerValueException` with the offending service ID.
 
 `ResponderConfigProvider` registers `Responder` from:
 

@@ -19,10 +19,10 @@ class ResponderConfigProvider extends DetectorConfigProvider
         return [
             ...parent::getFactories(),
             Responder::class => static fn (ContainerValue $container): Responder => new Responder(
-                $container->get(ResponseFactoryInterface::class),
-                $container->get(StreamFactoryInterface::class),
-                $container->get(MimeTypeDetectorInterface::class),
-                $container->get(MimeMapInterface::class),
+                $container->service(ResponseFactoryInterface::class),
+                $container->service(StreamFactoryInterface::class),
+                $container->service(MimeTypeDetectorInterface::class),
+                $container->service(MimeMapInterface::class),
             ),
         ];
     }
