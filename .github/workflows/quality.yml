@@ -28,6 +28,9 @@ jobs:
           extensions: fileinfo, ctype, mbstring, dom
           tools: composer:2.9.8@sha256:59b2c50e10cafa0d8efc19ede9a326d782f096c674a26baf98cf042ce23de890
       - run: composer validate --strict
+      - uses: componenta/skeleton/.github/actions/source-packages@2a2a36d876f9ab1857c748f225901165f48e9fde
+        with:
+          packages: config
       - name: Select detector test version
         run: bash tools/ci-detector.sh . "${{ matrix.detector }}"
       - if: matrix.dependencies == 'highest'
@@ -52,6 +55,9 @@ jobs:
           extensions: fileinfo, ctype, mbstring, dom
           tools: composer:2.9.8@sha256:59b2c50e10cafa0d8efc19ede9a326d782f096c674a26baf98cf042ce23de890
       - run: composer validate --strict
+      - uses: componenta/skeleton/.github/actions/source-packages@2a2a36d876f9ab1857c748f225901165f48e9fde
+        with:
+          packages: config
       - name: Select Detector 3 release
         run: bash tools/ci-detector.sh . 3
       - run: composer update --no-interaction --prefer-dist --no-progress
