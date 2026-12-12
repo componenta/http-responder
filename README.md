@@ -1,6 +1,6 @@
 # Componenta HTTP Responder
 
-Requires Componenta Config 4 and MIME Type Detector 2 or 3.
+Requires `componenta/config ^4.1` and MIME Type Detector 2 or 3.
 
 Response builder for PSR-7 HTTP responses. The package centralizes common response creation: JSON, text, HTML, redirects, downloads, inline files, error responses, and cache headers.
 
@@ -22,6 +22,8 @@ When `componenta/composer-plugin` is installed, the provider is added to the gen
 Register one PSR-17 implementation package, for example `componenta/http-psr-nyholm`, so the container has response and stream factories.
 
 ## Configuration
+
+The responder factory takes `Componenta\Config\ContainerValue`. Invalid PSR-17 or MIME services raise `InvalidContainerValueException` with the offending service ID.
 
 `ResponderConfigProvider` registers `Responder` from:
 

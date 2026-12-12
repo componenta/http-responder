@@ -5,7 +5,11 @@ declare(strict_types=1);
 namespace Componenta\Http\Tests;
 
 use Componenta\Arrayable\Arrayable;
+use Componenta\Config\Config;
 use Componenta\Config\ConfigKey;
+use Componenta\Config\ContainerValue;
+use Componenta\Config\Environment;
+use Componenta\Config\Exception\InvalidContainerValueException;
 use Componenta\Detector\MimeMapInterface;
 use Componenta\Detector\MimeTypeDetectorInterface;
 use Componenta\Http\Responder;
@@ -216,9 +220,26 @@ it('constructs the service from the public configuration factory and dependency 
     ]);
     $config = (new ResponderConfigProvider())();
     $create = $config[ConfigKey::DEPENDENCIES][ConfigKey::FACTORIES][Responder::class];
-    $responder = $create($container);
+    $responder = $create(new ContainerValue($container, new Config([], new Environment([]))));
     expect($responder)->toBeInstanceOf(Responder::class)
         ->and($responder->respond(content: 'body')->getHeaderLine('Content-Type'))->toBe('application/example');
+});
+
+it('reports the incompatible MIME map by its service identifier', function (): void {
+    $psr17 = new Psr17Factory();
+    $services = $this->createStub(ContainerInterface::class);
+    $services->method('get')->willReturnMap([
+        [ResponseFactoryInterface::class, $psr17],
+        [StreamFactoryInterface::class, $psr17],
+        [MimeTypeDetectorInterface::class, $this->createStub(MimeTypeDetectorInterface::class)],
+        [MimeMapInterface::class, new \stdClass()],
+    ]);
+    $container = new ContainerValue($services, new Config([], new Environment([])));
+    $config = (new ResponderConfigProvider())();
+    $create = $config[ConfigKey::DEPENDENCIES][ConfigKey::FACTORIES][Responder::class];
+
+    expect(fn () => $create($container))
+        ->toThrow(InvalidContainerValueException::class, MimeMapInterface::class);
 });
 
 it('does not inherit stale framing or content from a custom response factory', function (): void {
