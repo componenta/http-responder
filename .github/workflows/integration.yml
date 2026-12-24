@@ -28,7 +28,7 @@ jobs:
           mkdir .ci-under-test
           git archive HEAD | tar -x -C .ci-under-test
       - run: composer validate --working-dir=integration --strict
-      - uses: componenta/skeleton/.github/actions/source-packages@2c0aa0e7f18ed503844073c6c363c11c7b0056c8
+      - uses: componenta/skeleton/.github/actions/source-packages@846742991dd8994be7b95d45e2b9f6adfda6afa0
         with:
           packages: 'config'
           manifest: integration/composer.json
