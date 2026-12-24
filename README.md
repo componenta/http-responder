@@ -1,6 +1,6 @@
 # Componenta HTTP Responder
 
-Requires `componenta/config ^4.1` and MIME Type Detector 2 or 3.
+Requires `componenta/config ^4.1` and MIME Type Detector 3.1.
 
 Response builder for PSR-7 HTTP responses. The package centralizes common response creation: JSON, text, HTML, redirects, downloads, inline files, error responses, and cache headers.
 
@@ -111,7 +111,7 @@ The responder throws `InvalidArgumentException` when it receives unsupported con
 
 ## Dependencies
 
-The runtime supports `componenta/mimetype-detector ^2.0 || ^3.0`. Quality checks exercise both stable series. For Detector 3, Composer reads the official GitHub repositories to resolve the detector, MIME catalogue and reader tags.
+The runtime supports `componenta/mimetype-detector ^3.1`. CI tests the lowest and highest versions allowed by `composer.json`.
 
 `methodNotAllowed()` preserves the exact case of valid HTTP method tokens and rejects invalid entries. `withEtag()` requires a non-empty RFC 9110 entity-tag value without surrounding quotes. JSONP is legacy script execution, not a safe way to expose private or authenticated data; only use an application-authorized callback and public data. Treat detected MIME types and filenames as metadata, not proof that active content is safe to display inline.
 

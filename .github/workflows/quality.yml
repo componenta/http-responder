@@ -16,7 +16,6 @@ jobs:
       matrix:
         php: ['8.4', '8.5']
         dependencies: [lowest, highest]
-        detector: ['2', '3']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -31,8 +30,6 @@ jobs:
       - uses: componenta/skeleton/.github/actions/source-packages@2c0aa0e7f18ed503844073c6c363c11c7b0056c8
         with:
           packages: config
-      - name: Select detector test version
-        run: bash tools/ci-detector.sh . "${{ matrix.detector }}"
       - if: matrix.dependencies == 'highest'
         run: composer update --no-interaction --prefer-dist --no-progress
       - if: matrix.dependencies == 'lowest'
@@ -58,8 +55,6 @@ jobs:
       - uses: componenta/skeleton/.github/actions/source-packages@2c0aa0e7f18ed503844073c6c363c11c7b0056c8
         with:
           packages: config
-      - name: Select Detector 3 release
-        run: bash tools/ci-detector.sh . 3
       - run: composer update --no-interaction --prefer-dist --no-progress
       - run: composer audit
       - run: composer mutation

@@ -32,8 +32,8 @@ jobs:
         with:
           packages: 'config'
           manifest: integration/composer.json
-      - name: Select the released Detector 3 series
-        run: bash tools/ci-detector.sh integration 3 validation
+      - name: Check that the fixture uses the runtime Detector constraint
+        run: bash tools/ci-detector.sh integration
       - run: composer update --working-dir=integration --no-interaction --prefer-dist --no-progress
       - run: composer audit --working-dir=integration
       - name: Verify both DI discovery strategies and emit the resulting response

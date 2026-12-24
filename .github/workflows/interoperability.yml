@@ -48,8 +48,8 @@ jobs:
         with:
           packages: 'config'
           manifest: integration/sapi/composer.json
-      - name: Select the released Detector 3 series
-        run: bash tools/ci-detector.sh integration/sapi 3
+      - name: Check that the fixture uses the runtime Detector constraint
+        run: bash tools/ci-detector.sh integration/sapi
       - run: composer update --working-dir=integration/sapi --no-interaction --prefer-dist --no-progress
       - run: composer audit --working-dir=integration/sapi
       - run: php integration/sapi/check.php

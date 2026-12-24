@@ -53,6 +53,7 @@ it('does not inherit conflicting representation or offload metadata from a respo
                 ->withHeader('ETag', '"stale"')
                 ->withHeader('X-Accel-Redirect', '/internal/old')
                 ->withHeader('X-Sendfile', '/srv/old')
+                ->withHeader('123', 'sample')
                 ->withHeader('X-Content-Type-Options', 'nosniff');
         }
     };
@@ -63,6 +64,7 @@ it('does not inherit conflicting representation or offload metadata from a respo
             expect($response->hasHeader($header))->toBeFalse();
         }
         expect($response->getHeaderLine('X-Content-Type-Options'))->toBe('nosniff');
+        expect($response->getHeader('123'))->toBe(['sample']);
     }
 
     $text = $responder->text('new');

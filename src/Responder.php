@@ -877,7 +877,7 @@ final readonly class Responder
     {
         $response = $this->responseFactory->createResponse($status);
         foreach ($response->getHeaders() as $name => $_) {
-            if (in_array(strtolower($name), [
+            if (in_array(strtolower((string) $name), [
                 'content-length', 'transfer-encoding', 'trailer', 'content-type',
                 'location', 'status',
                 'content-encoding', 'content-language', 'content-location',

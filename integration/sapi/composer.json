@@ -17,9 +17,9 @@
     ],
     "require": {
         "php": "^8.4",
-        "componenta/http-responder": "^3.0",
-        "componenta/http-emitter": "^2.0",
-        "componenta/mimetype-detector": "^2.0 || ^3.0",
+        "componenta/http-responder": "^3.1",
+        "componenta/http-emitter": "^2.0.1",
+        "componenta/mimetype-detector": "^3.1",
         "componenta/config": "^4.1",
         "nyholm/psr7": "^1.8.2",
         "psr/http-factory": "^1.1",
